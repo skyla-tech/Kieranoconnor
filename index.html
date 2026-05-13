@@ -1,0 +1,556 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kieran O'Connor</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0b1f3a;--navy-mid:#122848;--navy-light:#1a3660;
+  --orange:#e8621a;--orange-mid:#f07a38;--orange-glow:#ff9a5c;
+  --off-white:#f7f4ef;--white:#fff;--text-muted:#7a8ea8;
+  --border:rgba(255,255,255,0.07);--border-light:rgba(11,31,58,0.08);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;background:var(--off-white);color:var(--navy);overflow-x:hidden}
+
+/* NAV */
+nav{position:fixed;top:0;left:0;right:0;z-index:100;display:flex;align-items:center;justify-content:space-between;padding:18px 60px;background:rgba(11,31,58,0.94);backdrop-filter:blur(14px);border-bottom:1px solid var(--border)}
+.nav-logo{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--white);letter-spacing:.06em}
+.nav-logo span{color:var(--orange-mid);font-style:italic}
+.nav-links{display:flex;gap:36px;list-style:none}
+.nav-links a{font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.4);text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--orange-mid)}
+
+/* HERO */
+.hero{background:var(--navy);min-height:100vh;display:grid;grid-template-columns:1fr 1fr;padding-top:80px;position:relative;overflow:hidden}
+.hero-bg{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 80% at 60% 50%,rgba(232,98,26,.1) 0%,transparent 65%),radial-gradient(ellipse 40% 60% at 100% 100%,rgba(232,98,26,.07) 0%,transparent 60%)}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:90px 48px 90px 80px;position:relative;z-index:1}
+.eyebrow{font-size:10px;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--orange-mid);margin-bottom:22px;display:flex;align-items:center;gap:14px;opacity:0;animation:fadeUp .7s ease .1s forwards}
+.eyebrow::before{content:'';width:32px;height:2px;background:var(--orange)}
+.hero-name{font-family:'Cormorant Garamond',serif;font-size:clamp(54px,6vw,86px);font-weight:300;color:var(--white);line-height:.92;letter-spacing:-.02em;opacity:0;animation:fadeUp .7s ease .25s forwards}
+.hero-name em{font-style:italic;color:var(--orange-glow)}
+.hero-bio{font-size:14px;font-weight:300;color:rgba(255,255,255,.48);max-width:460px;line-height:1.75;margin-top:26px;margin-bottom:36px;opacity:0;animation:fadeUp .7s ease .4s forwards}
+.hero-pills{display:flex;flex-wrap:wrap;gap:8px;opacity:0;animation:fadeUp .7s ease .55s forwards}
+.pill{font-size:10.5px;font-weight:500;letter-spacing:.07em;color:rgba(255,255,255,.6);padding:6px 14px;border:1px solid rgba(255,255,255,.1);border-radius:2px;transition:border-color .2s,color .2s}
+.pill:hover{border-color:var(--orange);color:var(--orange-mid)}
+
+/* HERO RIGHT — photo + stats */
+.hero-right{position:relative;z-index:1;overflow:hidden;opacity:0;animation:fadeIn 1s ease .3s forwards;display:flex;flex-direction:column}
+.hero-right::after{content:'';position:absolute;bottom:0;left:0;right:0;height:50%;background:linear-gradient(to top,var(--navy) 0%,transparent 100%);pointer-events:none;z-index:2}
+.hero-photo{width:100%;height:100%;object-fit:cover;object-position:center top;display:block;filter:brightness(0.92)}
+.hero-stats{position:absolute;bottom:0;left:0;right:0;padding:28px 36px;display:grid;grid-template-columns:1fr 1fr;gap:2px;z-index:3}
+.hs{background:rgba(11,31,58,.65);backdrop-filter:blur(10px);padding:16px 18px;border:1px solid rgba(255,255,255,.06)}
+.hs-num{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:300;color:var(--white);line-height:1}
+.hs-num span{color:var(--orange-glow)}
+.hs-lbl{font-size:9.5px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text-muted);margin-top:4px}
+
+/* LAYOUT */
+.wrap{max-width:1240px;margin:0 auto;padding:0 72px}
+.sec{padding:96px 0}
+.sec-dark{background:var(--navy)}
+.sec-label{font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:12px}
+.sec-label::after{content:'';flex:1;height:1px;background:var(--border-light)}
+.sec-dark .sec-label::after{background:var(--border)}
+.sec-heading{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:300;color:var(--navy);line-height:1.1;letter-spacing:-.02em;margin-bottom:48px;max-width:540px}
+.sec-heading em{font-style:italic;color:var(--orange)}
+.sec-dark .sec-heading{color:var(--white)}
+
+/* ROLE CARDS */
+.role-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;background:var(--border-light)}
+.role-card{background:var(--white);padding:44px 34px;transition:background .35s,transform .25s;position:relative;overflow:hidden}
+.role-card::after{content:'';position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--orange);transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.role-card:hover{background:var(--navy);transform:translateY(-4px)}
+.role-card:hover::after{transform:scaleX(1)}
+.role-card:hover .rc-num{color:rgba(232,98,26,.18)}
+.role-card:hover .rc-title,.role-card:hover .rc-desc{color:var(--white)}
+.role-card:hover .rc-desc{color:rgba(255,255,255,.42)}
+.rc-num{font-family:'Cormorant Garamond',serif;font-size:52px;font-weight:300;color:rgba(11,31,58,.07);line-height:1;margin-bottom:14px;transition:color .35s}
+.rc-title{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:400;color:var(--navy);margin-bottom:12px;transition:color .35s}
+.rc-desc{font-size:13px;font-weight:300;color:#5a6e87;line-height:1.7;transition:color .35s}
+
+/* TRUSTED */
+.trusted{background:var(--orange);padding:44px 72px}
+.trusted-inner{max-width:1240px;margin:0 auto;display:flex;align-items:center;gap:44px}
+.trusted-label{font-size:10px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.75);white-space:nowrap;flex-shrink:0}
+.trusted-sep{width:1px;height:28px;background:rgba(255,255,255,.3);flex-shrink:0}
+.vc-list{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vc-chip{font-size:12px;font-weight:500;color:var(--white);padding:5px 14px;border:1px solid rgba(255,255,255,.35);border-radius:2px;letter-spacing:.04em;text-decoration:none;transition:background .2s,border-color .2s}.vc-chip:hover{background:rgba(255,255,255,.15);border-color:white}
+
+/* EXPERIENCE */
+.exp-grid{display:flex;flex-direction:column;gap:3px}
+.exp-card{background:var(--white);padding:36px 40px;display:grid;grid-template-columns:60px 1fr auto;gap:26px;align-items:start;border-left:3px solid transparent;transition:border-color .3s,background .25s}
+.exp-card:hover{border-left-color:var(--orange);background:#fff8f4}
+.exp-logo{width:52px;height:52px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:14px;flex-shrink:0;font-family:'Outfit',sans-serif;font-weight:700;color:white}
+.logo-tablez{background:#0b1f3a}
+.logo-clera{background:#1a1a2e}
+.logo-place{background:var(--orange)}
+.logo-invest{background:#15803d}
+.exp-body{min-width:0}
+.exp-title{font-size:16px;font-weight:500;color:var(--navy);margin-bottom:2px;line-height:1.3}
+.exp-company{font-size:12.5px;font-weight:600;color:var(--orange);margin-bottom:10px;letter-spacing:.03em}
+.exp-desc{font-size:13px;font-weight:300;color:#5a6e87;line-height:1.7;max-width:660px}
+.exp-desc strong{color:var(--navy);font-weight:500}
+.exp-meta{text-align:right;flex-shrink:0}
+.exp-period{font-size:11px;font-weight:500;letter-spacing:.07em;color:var(--text-muted);white-space:nowrap;margin-bottom:6px}
+.exp-badge{display:inline-block;font-size:9px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;background:rgba(232,98,26,.1);color:var(--orange);border-radius:2px}
+.inv-list{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:14px}
+.inv-item{font-size:12px;background:var(--off-white);padding:9px 12px;border-radius:4px}
+.inv-item strong{display:block;font-weight:600;color:var(--navy);margin-bottom:2px}
+.inv-item span{color:var(--text-muted);font-size:11px;font-weight:300}
+
+/* BOOKS */
+.books-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.book-card{background:var(--navy-mid);border:1px solid var(--border);border-radius:2px;overflow:hidden;transition:border-color .3s;display:flex;flex-direction:column}
+.book-card:hover{border-color:var(--orange)}
+.book-cover{width:100%;height:220px;object-fit:cover;display:block;border-bottom:2px solid var(--orange)}
+.book-cover-fallback{width:100%;height:220px;background:linear-gradient(135deg,var(--navy-light),var(--navy));display:flex;align-items:center;justify-content:center;border-bottom:2px solid var(--orange);font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:300;color:rgba(255,255,255,.15)}
+.book-body{padding:28px 28px 32px}
+.book-tag{font-size:9.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-mid);margin-bottom:10px}
+.book-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:400;color:var(--white);line-height:1.3;margin-bottom:14px}
+.book-quote{font-size:12px;font-weight:300;color:rgba(255,255,255,.38);line-height:1.65;font-style:italic;margin-bottom:18px;border-left:2px solid var(--orange);padding-left:14px}
+.book-link{font-size:10.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange-mid);text-decoration:none;display:inline-flex;align-items:center;gap:6px;transition:gap .2s}
+.book-link:hover{gap:10px}
+
+/* PODCAST */
+.pod-layout{display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:48px;align-items:start}
+.pod-desc{font-size:14px;font-weight:300;color:rgba(255,255,255,.48);line-height:1.75}
+.pod-stats{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.pod-stat{background:rgba(255,255,255,.03);border:1px solid var(--border);padding:22px;text-align:center}
+.pod-stat-num{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:300;color:var(--white)}
+.pod-stat-lbl{font-size:9.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-mid);margin-top:4px}
+.seasons{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.season-block{background:rgba(255,255,255,.025);border:1px solid var(--border);padding:30px}
+.season-title{font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--orange);margin-bottom:16px}
+.guest-list{display:flex;flex-wrap:wrap;gap:6px}
+.guest-tag{font-size:11px;font-weight:400;color:rgba(255,255,255,.5);padding:4px 11px;border:1px solid var(--border);border-radius:2px;transition:border-color .2s,color .2s}
+.guest-tag:hover{border-color:var(--orange);color:var(--orange-mid)}
+
+/* FOOTER */
+footer{background:var(--navy);border-top:1px solid var(--border);padding:52px 72px;display:flex;align-items:center;justify-content:space-between}
+.footer-brand{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--white)}
+.footer-brand em{font-style:italic;color:var(--orange-glow)}
+.footer-roles{display:flex;gap:20px}
+.footer-role{font-size:10px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.25)}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+
+@media(max-width:960px){
+  nav{padding:16px 24px}.nav-links{display:none}
+  .hero{grid-template-columns:1fr}.hero-left{padding:80px 28px 52px}
+  .hero-right{height:60vh}.hero-photo{height:75%}
+  .hero-stats{grid-template-columns:1fr 1fr}
+  .wrap{padding:0 24px}.trusted{padding:36px 24px}
+  .trusted-inner{flex-direction:column;align-items:flex-start;gap:16px}
+  .role-grid,.books-grid,.seasons,.pod-layout,.inv-list{grid-template-columns:1fr}
+  .exp-card{grid-template-columns:52px 1fr}.exp-meta{display:none}
+  footer{flex-direction:column;gap:18px;text-align:center;padding:36px 24px}
+  .footer-roles{flex-wrap:wrap;justify-content:center}
+}
+
+/* TICKER */
+.ticker-track {
+  display: inline-flex;
+  align-items: center;
+  white-space: nowrap;
+  animation: ticker 55s linear infinite;
+}
+.ticker-reverse {
+  animation: ticker-rev 45s linear infinite;
+}
+.ticker-item {
+  font-size: 13px;
+  font-weight: 400;
+  color: rgba(255,255,255,0.65);
+  letter-spacing: 0.03em;
+  padding: 0 4px;
+}
+.ticker-sep {
+  color: var(--orange);
+  opacity: 0.5;
+  font-size: 13px;
+  padding: 0 10px;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-50%); }
+}
+@keyframes ticker-rev {
+  from { transform: translateX(-50%); }
+  to   { transform: translateX(0); }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">Kieran <span>O'Connor</span></div>
+  <ul class="nav-links">
+    <li><a href="#what">What I Do</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#books">Books</a></li>
+    <li><a href="#podcast">Podcast</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-left">
+    <div class="eyebrow">Kieran O'Connor</div>
+    <h1 class="hero-name">Entrepreneur.<br><em>Investor.</em><br>Author.</h1>
+    <p class="hero-bio">I work with VC-backed founders from Y Combinator, Sequoia, Index Ventures and a16z. I've built companies, deployed capital, written books, and hosted conversations that matter — with skin in the game at every stage.</p>
+    <div class="hero-pills">
+      <span class="pill">Place. · Founder</span>
+      <span class="pill">Tablez.AI · Founding CCO</span>
+      <span class="pill">Clera · Founding Partner</span>
+      <span class="pill">Calculated Risks Podcast</span>
+      <span class="pill">2× Published Author</span>
+    </div>
+  </div>
+  <div class="hero-right">
+    <img class="hero-photo" src="img_0.jpg" alt="Kieran O'Connor">
+    <div class="hero-stats">
+      <div class="hs"><div class="hs-num">$800K<span>→$9.5M</span></div><div class="hs-lbl">VC Portfolio Growth</div></div>
+      <div class="hs"><div class="hs-num">30<span>K</span></div><div class="hs-lbl">YouTube Subscribers</div></div>
+      <div class="hs"><div class="hs-num">16<span>K</span></div><div class="hs-lbl">LinkedIn Followers</div></div>
+      <div class="hs"><div class="hs-num">2<span>×</span></div><div class="hs-lbl">Published Author</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHAT I DO -->
+<section id="what" class="sec">
+  <div class="wrap">
+    <div class="sec-label">What I do</div>
+    <h2 class="sec-heading">Three ways I create <em>value</em></h2>
+    <div class="role-grid">
+      <div class="role-card">
+        <div class="rc-num">01</div>
+        <div class="rc-title">Entrepreneur &amp; Operator</div>
+        <p class="rc-desc">I build things I believe in — from the ground up, with real skin in the game. Currently Founder of Place., Founding CCO at Tablez.AI, and Founding Talent Partner at Clera.</p>
+      </div>
+      <div class="role-card">
+        <div class="rc-num">02</div>
+        <div class="rc-title">Early Stage Investor</div>
+        <p class="rc-desc">I actively invest into HealthTech, SportsTech and AI — reviewing pitch decks weekly. My portfolio has grown from $800K to $9.5M. I back exceptional, integrity-led founders.</p>
+      </div>
+      <div class="role-card">
+        <div class="rc-num">03</div>
+        <div class="rc-title">Author &amp; Podcast Host</div>
+        <p class="rc-desc">Two Amazon-published books on recruitment and team psychology. Host of Calculated Risks — 38+ episodes with exited founders, investors, army commandos, and senior leaders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUSTED BY -->
+<div class="trusted">
+  <div class="trusted-inner">
+    <div class="trusted-label">Trusted by founders backed by</div>
+    <div class="trusted-sep"></div>
+    <div class="vc-list">
+      <a class="vc-chip" href="https://www.ycombinator.com" target="_blank" rel="noopener">Y Combinator</a>
+      <a class="vc-chip" href="https://www.sequoiacap.com" target="_blank" rel="noopener">Sequoia Capital</a>
+      <a class="vc-chip" href="https://www.indexventures.com" target="_blank" rel="noopener">Index Ventures</a>
+      <a class="vc-chip" href="https://a16z.com" target="_blank" rel="noopener">a16z</a>
+      <span class="vc-chip">+ many more top-tier funds</span>
+    </div>
+  </div>
+</div>
+
+<!-- EXPERIENCE -->
+<section id="experience" class="sec">
+  <div class="wrap">
+    <div class="sec-label">Experience</div>
+    <h2 class="sec-heading">Built through <em>doing</em></h2>
+    <div class="exp-grid">
+
+      <div class="exp-card">
+        <div class="exp-logo logo-tablez" style="background:#0b1f3a;display:flex;align-items:center;justify-content:center;padding:8px;"><svg width="32" height="33" viewBox="0 0 139 143" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M0.913086 27.0753L69.9963 52.9435" stroke="white" stroke-width="4.8693"/>
+<path d="M48.3886 72.1924L2.56922 54.2746C2.51094 54.2518 2.47256 54.1957 2.47247 54.1331L2.43472 26.877C2.43463 26.8133 2.47427 26.7562 2.53403 26.7341L68.1169 2.44414C68.1512 2.43143 68.189 2.43151 68.2232 2.44437L135.588 27.725C135.766 27.7918 135.884 27.9621 135.884 28.1524V52.9981C135.884 53.0575 135.856 53.1085 135.802 53.1332C133.081 54.3738 120.295 59.7207 97.7664 67.5513C67.8658 77.9446 66.8006 101.484 66.8006 113.734V139.906" stroke="white" stroke-width="4.8693"/>
+<path d="M135.123 27.5318C132.382 28.4448 97.5535 42.5962 74.7895 50.5088C45.6498 61.4647 42.8386 89.5393 42.072 100.419L42.072 130.594C42.072 130.658 42.1115 130.715 42.1711 130.737L66.7486 139.886C66.7829 139.899 66.8206 139.899 66.8549 139.886L91.3526 130.737C91.4121 130.715 91.4515 130.658 91.4515 130.594L91.4135 70.3284" stroke="white" stroke-width="4.8693"/>
+</svg></div>
+        <div class="exp-body">
+          <div class="exp-title">Founding CCO</div>
+          <div class="exp-company">Tablez.AI · Self-employed</div>
+          <p class="exp-desc">The last reservation tool — helping restaurants <strong>never miss another reservation</strong>. I'm driving commercial strategy as Founding CCO, building the go-to-market from the ground up in Dubai.</p>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-period">Apr 2026 – Present</div>
+          <div class="exp-badge">Current · Dubai</div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-logo logo-clera" style="background:#f5f0e8;display:flex;align-items:center;justify-content:center;padding:8px;"><img src="img_1.jpg" style="width:100%;height:100%;object-fit:contain;" alt="Clera"></div>
+        <div class="exp-body">
+          <div class="exp-title">Founding Talent Partner — Early Stage Specialist</div>
+          <div class="exp-company">Clera · Self-employed</div>
+          <p class="exp-desc">The first AI talent agent — a personal headhunter acting on behalf of top talent. I work closely with the founding team on <strong>critical searches across EU and USA</strong>, connecting exceptional candidates to startups backed by a16z, Index, YC and more.</p>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-period">Mar 2026 – Present</div>
+          <div class="exp-badge">Current · Remote</div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-logo logo-place" style="background:#2e3a59;display:flex;align-items:center;justify-content:center;padding:10px;"><img src="img_2.jpg" style="width:100%;height:auto;object-fit:contain;" alt="Place."></div>
+        <div class="exp-body">
+          <div class="exp-title">Founder — VC Search Partner, Pre-seed · Seed · Series A</div>
+          <div class="exp-company">Place. · Full-time</div>
+          <p class="exp-desc">Early stage ecosystem enablers. I work exclusively with founding teams who've raised <strong>$800K–$9.5M</strong>, solving their most complex senior and key hires. Trusted by Y Combinator, Index Ventures and a16z. The people solution VCs actually recommend — relentless on aftercare, expectation management and deadline delivery.</p>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-period">Jan 2024 – Present</div>
+          <div class="exp-badge">2 yrs 5 mos · Cardiff</div>
+        </div>
+      </div>
+
+      <div class="exp-card">
+        <div class="exp-logo logo-invest" style="background:#0b1f3a;display:flex;align-items:center;justify-content:center;padding:10px;">
+  <svg width="32" height="32" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <!-- Rising arrow line -->
+    <polyline points="4,36 14,24 22,29 38,12" stroke="#e8621a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Arrow head -->
+    <polyline points="30,10 38,12 36,20" stroke="#e8621a" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+    <!-- Bar chart base bars -->
+    <rect x="4" y="38" width="5" height="5" rx="1" fill="rgba(232,98,26,0.4)"/>
+    <rect x="11" y="34" width="5" height="9" rx="1" fill="rgba(232,98,26,0.5)"/>
+    <rect x="18" y="30" width="5" height="13" rx="1" fill="rgba(232,98,26,0.6)"/>
+    <rect x="25" y="26" width="5" height="17" rx="1" fill="rgba(232,98,26,0.7)"/>
+    <rect x="32" y="20" width="5" height="23" rx="1" fill="var(--orange, #e8621a)"/>
+    <!-- Bottom line -->
+    <line x1="3" y1="43.5" x2="45" y2="43.5" stroke="rgba(255,255,255,0.2)" stroke-width="1.5" stroke-linecap="round"/>
+  </svg>
+</div>
+        <div class="exp-body">
+          <div class="exp-title">Early-Stage Investor</div>
+          <div class="exp-company">Various Startups · Freelance</div>
+          <p class="exp-desc">I actively invest into technology startups across <strong>HealthTech, SportsTech and AI</strong>. I review pitch decks weekly and back exceptional, integrity-led founders. Current portfolio:</p>
+          <div class="inv-list">
+            <div class="inv-item"><strong style="display:flex;align-items:center;gap:6px;"><img src="img_3.png" style="width:20px;height:20px;border-radius:4px;object-fit:cover;object-position:center;background:#f0ede8;flex-shrink:0;" alt="Mous"> Mous</strong><span>FY24/25 Revenue: £29.8M — first profitable year</span></div>
+            <div class="inv-item"><strong style="display:flex;align-items:center;gap:6px;"><img src="img_4.png" style="width:20px;height:20px;border-radius:4px;object-fit:cover;flex-shrink:0;" alt="Pie Tax"> Pie Tax</strong><span>100K app sign-ups · £250K+ total revenue</span></div>
+            <div class="inv-item"><strong style="display:flex;align-items:center;gap:6px;"><img src="img_5.svg" style="width:44px;height:auto;object-fit:contain;background:white;border-radius:3px;padding:1px 3px;" alt="Prosper"> </strong><span>ex-Monzo, ex-Tandem all-star line-up</span></div>
+            <div class="inv-item"><strong style="display:flex;align-items:center;gap:6px;"><img src="img_6.svg" style="width:44px;height:auto;object-fit:contain;background:white;border-radius:3px;padding:2px 4px;" alt="Zero"> </strong><span>The Sustainable Money App · First investment</span></div>
+          </div>
+        </div>
+        <div class="exp-meta">
+          <div class="exp-period">Feb 2025 – Present</div>
+          <div class="exp-badge">1 yr 4 mos · Remote</div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BOOKS -->
+<section id="books" class="sec sec-dark">
+  <div class="wrap">
+    <div class="sec-label">My Books</div>
+    <h2 class="sec-heading">2× Amazon <em>published</em></h2>
+    <div class="books-grid">
+
+      <div class="book-card">
+        <img style="width:100%;display:block;border-bottom:2px solid #e8621a;object-fit:contain;max-height:380px;background:#0b1f3a;" src="img_7.jpg" alt="33 Ways To Become A Better Recruiter">
+        <div class="book-body">
+          <div class="book-tag">Published June 2024 · KOC Publishing</div>
+          <div class="book-title">33 Ways To Become A Better Recruiter &amp; Human</div>
+          <p class="book-quote">"This book is not just about recruitment; it's about becoming the best version of yourself!" — Alex Kavel, Product Manager</p>
+          <a class="book-link" href="https://www.amazon.co.uk/Ways-Become-Better-Recruiter-Human/dp/1917022433" target="_blank">View on Amazon →</a>
+        </div>
+      </div>
+
+      <div class="book-card">
+        <img style="width:100%;display:block;border-bottom:2px solid #e8621a;object-fit:contain;max-height:380px;background:#0b1f3a;" src="img_8.jpg" alt="Mind Over Metric">
+        <div class="book-body">
+          <div class="book-tag">Published January 2026 · KOC Publishing</div>
+          <div class="book-title">Mind Over Metric: The Psychology Behind Building Winning Teams</div>
+          <p class="book-quote">"An author who understands team building to as intricate a level as you can imagine." — Richard Lee, Founder of Innovators Uncensored</p>
+          <a class="book-link" href="https://www.amazon.co.uk/Mind-Over-Metric-Psychology-Building/dp/1036971759" target="_blank">View on Amazon →</a>
+          <p style="font-size:11px;color:rgba(255,255,255,.22);margin-top:12px;font-style:italic">10% of profits donated to City Hospice</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PODCAST -->
+<section id="podcast" class="sec sec-dark" style="padding-top:0;border-top:1px solid var(--border)">
+  <div class="wrap">
+    <div class="sec-label">Podcast</div>
+    <div style="display:flex;align-items:flex-end;justify-content:space-between;flex-wrap:wrap;gap:24px;margin-bottom:52px;">
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:300;color:var(--white);line-height:1.1;letter-spacing:-.02em;margin:0;">Calculated <em style="font-style:italic;color:var(--orange);">Risks</em></h2>
+      <a href="https://www.youtube.com/playlist?list=PL5gdZFBr28DXOb7b55kSG3-QKfZtTbvjl" target="_blank" style="display:inline-flex;align-items:center;gap:14px;text-decoration:none;border:1px solid rgba(255,255,255,0.1);border-radius:6px;overflow:hidden;background:rgba(255,255,255,0.04);transition:border-color .2s,background .2s;flex-shrink:0;" onmouseover="this.style.borderColor='var(--orange)';this.style.background='rgba(232,98,26,0.08)'" onmouseout="this.style.borderColor='rgba(255,255,255,0.1)';this.style.background='rgba(255,255,255,0.04)'">
+        <div style="flex-shrink:0;width:72px;height:50px;background:#ff0000;display:flex;align-items:center;justify-content:center;">
+          <svg width="24" height="17" viewBox="0 0 68 48" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M66.52 7.74C65.73 4.83 63.45 2.54 60.53 1.74 55.22.23 34 .23 34 .23S12.78.23 7.47 1.74C4.55 2.54 2.27 4.83 1.48 7.74 0 13.07 0 24 0 24s0 10.93 1.48 16.26C2.27 43.17 4.55 45.46 7.47 46.26 12.78 47.77 34 47.77 34 47.77s21.22 0 26.53-1.51C63.45 45.46 65.73 43.17 66.52 40.26 68 34.93 68 24 68 24S68 13.07 66.52 7.74z" fill="#FF0000"/><path d="M27 34.5L45 24 27 13.5V34.5z" fill="white"/></svg>
+        </div>
+        <div style="padding:0 18px 0 4px;">
+          <div style="font-size:9px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--orange-mid);margin-bottom:3px;">Calculated Risks</div>
+          <div style="font-size:13px;font-weight:600;color:var(--white);">Watch Here →</div>
+        </div>
+      </a>
+    </div>
+
+    <!-- Stats + description -->
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:48px;margin-bottom:64px;align-items:start;">
+      <p style="font-size:14px;font-weight:300;color:rgba(255,255,255,.48);line-height:1.8;">I host a one-hour conversation with entrepreneurs, senior executives and inspiring leaders — digging deep on the risks they've taken to get where they are today. Exited founders, angel investors, army commandos, humanitarian diplomats, and startup founders who've lived it.</p>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:2px;">
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);padding:20px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--white);">38+</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-mid);margin-top:4px;">Episodes</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);padding:20px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--white);">2</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-mid);margin-top:4px;">Seasons</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);padding:20px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:300;color:var(--white);">1hr</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-mid);margin-top:4px;">Per Episode</div>
+        </div>
+        <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);padding:20px;text-align:center;">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:300;color:var(--white);line-height:1.2;">UAE<br>+UK</div>
+          <div style="font-size:9px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--orange-mid);margin-top:4px;">Based</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SCROLLING TICKER — full width -->
+  <div style="overflow:hidden;border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:18px 0;margin-bottom:2px;background:rgba(255,255,255,0.02);">
+    <div class="ticker-track">
+      <span class="ticker-item">Mahmoud Bartwai</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Tomas Halgas</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Mark Prendergrast</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Dodge Woodall</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Mark Reed</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Irina Heaver</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Sophie Smith</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Chris Hewish</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Idriss Al Rifai</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Nick Bradley</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">David Gurle</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Sakr Ereiqat</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Ross McKenzie</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Leigh Hussain</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Cai Gwinnutt</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Marco Oliver</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">George Bellwood</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Leroy Brito</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">James Boyd</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Julian Mensah</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Justin Pike</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Ammar Akhtar</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Laura Gemmell</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Hannah Williams</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Ben Davies</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Darryl Morton</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Dan Stanley</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Aimee Bateman</span><span class="ticker-sep">·</span>
+      <!-- duplicate for seamless loop -->
+      <span class="ticker-item">Mahmoud Bartwai</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Tomas Halgas</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Mark Prendergrast</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Dodge Woodall</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Mark Reed</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Irina Heaver</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Sophie Smith</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Chris Hewish</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Idriss Al Rifai</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Nick Bradley</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">David Gurle</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Sakr Ereiqat</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Ross McKenzie</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Leigh Hussain</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Cai Gwinnutt</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Marco Oliver</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">George Bellwood</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Leroy Brito</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">James Boyd</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Julian Mensah</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Justin Pike</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Ammar Akhtar</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Laura Gemmell</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Hannah Williams</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Ben Davies</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Darryl Morton</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Dan Stanley</span><span class="ticker-sep">·</span>
+      <span class="ticker-item">Aimee Bateman</span><span class="ticker-sep">·</span>
+    </div>
+  </div>
+
+  <div style="overflow:hidden;border-bottom:1px solid var(--border);padding:18px 0;background:rgba(255,255,255,0.01);">
+    <div class="ticker-track ticker-reverse">
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Omar Al Busaidy</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Sayantan Biswas & VP Singh</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Keenan Garvey & Kristian Harris</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Chris Flynn</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Kevin Smith</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Oliver Smith</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">James Smith</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Jayne Brewer</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Manni Nagi</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Joe Tannorella</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Omar Al Busaidy</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Sayantan Biswas & VP Singh</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Keenan Garvey & Kristian Harris</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Chris Flynn</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Kevin Smith</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Oliver Smith</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">James Smith</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Jayne Brewer</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Manni Nagi</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+      <span class="ticker-item" style="color:rgba(255,255,255,0.3);">Joe Tannorella</span><span class="ticker-sep" style="color:var(--orange);opacity:.4;">·</span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section style="background:var(--navy-mid);padding:96px 0;border-top:1px solid var(--border);">
+  <div style="max-width:1240px;margin:0 auto;padding:0 72px;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;">
+    <div>
+      <div style="font-size:10px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--orange);margin-bottom:12px;display:flex;align-items:center;gap:12px;">Appear on the Podcast<span style="flex:1;height:1px;background:var(--border);display:block;"></span></div>
+      <h2 style="font-family:'Cormorant Garamond',serif;font-size:clamp(32px,3.5vw,48px);font-weight:300;color:var(--white);line-height:1.1;letter-spacing:-.02em;margin-bottom:20px;">Want to be a <em style="font-style:italic;color:var(--orange);">guest?</em></h2>
+      <p style="font-size:14px;font-weight:300;color:rgba(255,255,255,.48);line-height:1.8;max-width:420px;">I'm always looking for entrepreneurs, investors, and leaders with stories worth telling. If you've taken calculated risks and have lessons to share, I'd love to have you on the show.</p>
+    </div>
+    <div style="background:rgba(255,255,255,0.03);border:1px solid var(--border);border-radius:4px;padding:44px 40px;">
+      <div style="font-size:10px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--orange);margin-bottom:28px;">Get in touch</div>
+      <div style="display:flex;flex-direction:column;gap:16px;">
+        <input id="contact-name" type="text" placeholder="Your name" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:3px;padding:14px 18px;font-family:'Outfit',sans-serif;font-size:13px;color:white;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+        <input id="contact-email" type="email" placeholder="Your email" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:3px;padding:14px 18px;font-family:'Outfit',sans-serif;font-size:13px;color:white;outline:none;transition:border-color .2s;" onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'">
+        <textarea id="contact-msg" placeholder="Tell me about yourself and why you'd be a great guest..." rows="4" style="background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.1);border-radius:3px;padding:14px 18px;font-family:'Outfit',sans-serif;font-size:13px;color:white;outline:none;resize:vertical;transition:border-color .2s;" onfocus="this.style.borderColor='var(--orange)'" onblur="this.style.borderColor='rgba(255,255,255,0.1)'"></textarea>
+        <button onclick="
+          var n=document.getElementById('contact-name').value;
+          var e=document.getElementById('contact-email').value;
+          var m=document.getElementById('contact-msg').value;
+          window.location.href='mailto:kieran@placevc.co.uk?subject=Podcast Guest Application - '+encodeURIComponent(n)+'&body='+encodeURIComponent('Name: '+n+'\nEmail: '+e+'\n\n'+m);
+        " style="background:var(--orange);color:white;border:none;border-radius:3px;padding:14px 28px;font-family:'Outfit',sans-serif;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .2s;text-align:center;" onmouseover="this.style.background='var(--orange-mid)'" onmouseout="this.style.background='var(--orange)'">Send Application →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">Kieran <em>O'Connor</em></div>
+  <div class="footer-roles">
+    <span class="footer-role">Entrepreneur</span>
+    <span class="footer-role">·</span>
+    <span class="footer-role">Investor</span>
+    <span class="footer-role">·</span>
+    <span class="footer-role">Author</span>
+    <span class="footer-role">·</span>
+    <span class="footer-role">Podcast Host</span>
+  </div>
+</footer>
+
+</body>
+</html>
